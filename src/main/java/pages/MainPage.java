@@ -9,7 +9,10 @@ public class MainPage {
     private final By topOrderBtn = By.xpath("(//button[text()='Заказать'])[1]");
     private final By bottomOrderBtn = By.xpath("(//button[text()='Заказать'])[2]");
     private final By logo = By.className("Header_Logo__23yGT");
-    private final By faqAnswer =  By.className("accordion__item");
+    private final By faqAnswer =  By.className("accordion__button");
+    private final By cookieBtn =
+            By.xpath("//div[contains(@class,'App_CookieConsent')]//button");
+
     public MainPage(WebDriver driver) {
         this.driver = driver;
     }
@@ -26,5 +29,10 @@ public class MainPage {
 
     public void clickFaqAnswer() {
         driver.findElement(faqAnswer).click();
+    }
+    public void closeCookie(){
+
+        driver.findElement(cookieBtn).click();
+
     }
 }

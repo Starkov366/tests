@@ -1,10 +1,8 @@
 package pages;
 
-
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-
-
+import org.openqa.selenium.JavascriptExecutor;
 
 public class OrderPage {
 
@@ -19,49 +17,46 @@ public class OrderPage {
     private final By nextButton = By.xpath("//button[text()='Далее']");
 
 
-    private final By deliveryDateInput = By.xpath("//input[@placeholder='* Когда привезти самокат']");
-    private final By rentPeriod = By.className("Dropdown-placeholder");
-    private final By rentPeriodDropdown = By.xpath("//div[contains(@class,'Dropdown-control')]");
-    private final By oneDayRent = By.xpath("//div[contains(@class,'Dropdown-option') and text()='сутки']");
+    private final By dateInput = By.xpath("//input[@placeholder='* Когда привезти самокат']");
+
+    private final By rentDropdown = By.className("Dropdown-control");
+    private final By oneDay = By.xpath("//div[contains(@class,'Dropdown-option') and text()='сутки']");
+
 
     private final By blackColor = By.id("black");
-    private final By greyColor = By.id("grey");
 
-    private final By commentInput = By.xpath("//input[@placeholder='Комментарий для курьера']");
+    private final By comment = By.xpath("//input[@placeholder='Комментарий для курьера']");
 
     private final By orderButton = By.xpath("//button[text()='Заказать']");
 
-    private final By confirmButton = By.xpath("//button[text()='Да']");
-
-    private final By cancelButton = By.xpath("//button[text()='Нет']");
+    private final By confrimBtn = By.xpath("//button[text()='Да'");
+    private final By yesButton = By.xpath("//button[text()='Да']");
 
 
     public OrderPage(WebDriver driver){
-
         this.driver = driver;
-
     }
 
-    public void fillName(String name) {
+
+    public void fillName(String name){
         driver.findElement(nameInput).sendKeys(name);
     }
-    public void setSurname(String surname){
+
+
+    public void fillSurname(String surname){
         driver.findElement(surnameInput).sendKeys(surname);
     }
 
 
-    public void setAddress(String address){
+    public void fillAddress(String address){
         driver.findElement(addressInput).sendKeys(address);
     }
 
 
-    public void selectMetro(){
-        driver.findElement(metroInput).click();
-        driver.findElement(By.xpath("//div[text()='Сокольники']")).click();
-    }
 
 
-    public void setPhone(String phone){
+
+    public void fillPhone(String phone){
         driver.findElement(phoneInput).sendKeys(phone);
     }
 
@@ -69,37 +64,76 @@ public class OrderPage {
     public void clickNext(){
         driver.findElement(nextButton).click();
     }
+    public void selectMetro(){
+
+        driver.findElement(metroInput).click();
+
+        driver.findElement(metroInput)
+                .sendKeys("Сокольники");
 
 
-    public void setDeliveryDate(String date){
-        driver.findElement(deliveryDateInput).sendKeys(date);
+        driver.findElement(By.xpath("//div[contains(text(),'Сокольники')]"))
+                .click();
+
+    }
+
+    public void setDate(String date){
+        driver.findElement(dateInput).click();
+        driver.findElement(dateInput).sendKeys(date);
+        driver.findElement(By.xpath("//div")).click();
+
     }
 
 
     public void selectRentPeriod(){
-        driver.findElement(rentPeriod).click();
-        driver.findElement(oneDayRent).click();
+
+        driver.findElement(rentDropdown).click();
+
+        driver.findElement(oneDay).click();
+
     }
 
 
     public void selectBlackColor(){
+
         driver.findElement(blackColor).click();
+
     }
 
 
-    public void setComment(String comment){
-        driver.findElement(commentInput).sendKeys(comment);
+
+
+    public void fillComment(String text){
+
+        driver.findElement(comment).sendKeys(text);
+
     }
 
 
     public void clickOrder(){
+
+        scroll();
+
         driver.findElement(orderButton).click();
+
     }
 
 
-    public void confirmOrder(){
-        driver.findElement(confirmButton).click();
+    public void confirm(){
+
+        driver.findElement(yesButton).click();
+
     }
 
+
+    private void scroll(){
+
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+
+        js.executeScript(
+                "window.scrollTo(0, document.body.scrollHeight)"
+        );
+
+    }
 
 }
